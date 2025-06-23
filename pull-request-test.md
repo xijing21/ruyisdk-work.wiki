@@ -17,4 +17,7 @@ git checkout pr33-test
 git remote -v
 git fetch upstream pull/33/head:pr33-test
 git checkout pr33-test
+
+// 删除本地分支
+git branch -d pr33-test
 ```
