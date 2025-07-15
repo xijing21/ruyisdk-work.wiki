@@ -147,8 +147,22 @@ graph TD
 
 通过以上步骤，您可以高效地对已有代码进行规范检查和修复，确保团队代码风格统一！
 <img width="1042" height="861" alt="image" src="https://github.com/user-attachments/assets/8242f184-f7ec-4989-83a6-e5cf5418293f" />
-
-
-https://google.github.io/styleguide/eclipse-java-google-style.xml
 https://github.com/checkstyle/checkstyle/blob/master/src/main/resources/google_checks.xml
-***
+
+---
+### **配置 GoogleStyle Formatter**
+1. 下载 https://google.github.io/styleguide/eclipse-java-google-style.xml
+2. Window > Preferences > Java > Code Style > Formatter > Import 中导入上述 eclipse-java-google-style.xml 文件
+<img width="1226" height="861" alt="image" src="https://github.com/user-attachments/assets/1b329a69-1152-478f-923c-b59a766c5e00" />
+
+
+### **使用 GoogleStyle Formatter 格式化Java 代码**
+- 右键 > Source > Format 或者 Ctrl+Shift+F 执行格式化；
+- 在 Problem View中查看存在的问题，并对照进行解决.
+
+---
+## Java 代码常见格式问题
+### import 典型规范要求：
+* import 语句应该按特定逻辑分组（通常顺序是：Java标准库 > 第三方库 > 项目内部包）
+* 每组之间只允许一个空行分隔
+* 同一组内不允许有空行
