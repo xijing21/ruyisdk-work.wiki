@@ -19,16 +19,19 @@ git branch -D <branch-name>  # 使用-D强制删除旧的本地分支
 git push <your-own-remote> --delete <remote-branch-name>
 ```
 ## 开启新的代码任务
-1. 创建并切换到新分支：
+1. 确保main分支代码与origin main一致：
+```bash
+git branch -a # 核查是否在main分支上
+git pull origin main  # 拉取最新代码
+```
+
+2. 创建并切换到新分支：
 ```bash
 git checkout -b new-feature-branch
 #git checkout -b new-feature-branch main  # 基于main创建新分支
    
 ```
-2. 确保新分支基于最新的main：
-```bash
-git pull origin main
-```
+
 3. 现在可以开始在新分支上工作了：
 ```bash
 # 进行你的代码修改
