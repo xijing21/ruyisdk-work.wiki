@@ -1,0 +1,162 @@
+
+
+### Docusaurus技术方案
+`ruyisdk/docs` 仓库的 `zh 分支`，是作为 `ruyisdk-website` 仓库（官网）的一个文档模块存在的。需要配合 `ruyisdk-website` 仓库整体技术方案去撰写文档。
+
+1.   `ruyisdk-website/package.json` 文件：
+    - 在 `ruyisdk-website` 仓库的根目录下，肯定存在一个 `package.json` 文件。
+    - 打开这个文件，查看 `dependencies` 或 `devDependencies` 字段。一般会定义诸如 `"@docusaurus/core"` 和 `"@docusaurus/preset-classic"`（或其他 Docusaurus Preset）等包依赖。
+    - **示例**：
+      ```json
+      {
+        "name": "ruyisdk-website",
+        "version": "1.0.0",
+        "dependencies": {
+          "@docusaurus/core": "3.4.0",
+          "@docusaurus/preset-classic": "3.4.0",
+          // ... 其他依赖
+        }
+      }
+      ```
+
+2.  配置文件`docusaurus.config.js`（或 `.ts`）文件
+    - Docusaurus 项目根目录下必然存在一个 `docusaurus.config.js`（或 `.ts`）文件。这个文件是项目的核心配置，定义了站点的标题、主题、导航栏、插件等。
+
+3.  目录结构：`ruyisdk-website` 仓库基本采用的就是标准的 Docusaurus 项目常用的结构
+    - 标准的 Docusaurus 项目通常有以下几个目录：
+        - `docs/`: 存放文档的 `.md` 或 `.mdx` 文件。
+        - `src/`: 存放 React 组件、自定义页面 (`src/pages`)、CSS 样式等。
+        - `static/`: 存放静态资源，如图片、favicon、下载文件等。
+        - `sidebars.js`: 定义文档侧边栏导航结构的文件。
+
+---
+
+### 文档贡献指南与注意事项
+#### 贡献流程指南
+
+1.  **Fork & Clone**:
+    - Fork `ruyisdk/docs` 仓库到您自己的 GitHub 账户。
+    - 将 fork 后的仓库克隆到本地：`git clone https://github.com/your-username/docs.git`
+    - **注意：** 您直接贡献的是 `docs` 仓库，而不是 `ruyisdk-website`。
+
+2.  **选择正确分支**:
+    - 根据您要修改的文档语言，切换到对应的分支。例如，修改中文文档就在 `zh` 分支上进行：
+      ```bash
+      git checkout zh
+      ```
+
+3.  **本地预览（强烈推荐）**:
+    - 为了确保修改正确，最好能在本地运行主网站 (`ruyisdk-website`) 来进行预览。这意味着您需要同时克隆 `docs` 和 `ruyisdk-website` 两个仓库。
+    - **本地预览步骤**：
+      - Clone `ruyisdk/ruyisdk-website`。
+      - 在 `ruyisdk-website` 目录下，按照它的 README 安装依赖 (`npm install`)。
+      - 将您本地正在修改的 `docs` 仓库目录，**复制或软链接**到 `ruyisdk-website` 的根目录下，覆盖原有的 `docs` 文件夹。
+      - 在 `ruyisdk-website` 目录下运行 `npm start`。
+      - 打开 `http://localhost:3000/docs/` 即可实时预览您的更改效果。这是避免出错的最有效方式。
+
+4.  **进行修改并提交**:
+    - 进行您的文档重构工作（调整目录、修改内容等）。
+    - 使用 `git add` 和 `git commit` 提交更改。**注意 DCO**：如果项目要求，需要在 commit 消息中加上 `-s` 参数来签署提交（`git commit -s -m "你的提交信息"`）。
+    - 将更改推送到您 fork 的仓库：`git push origin zh`
+
+5.  **创建 Pull Request (PR)**:
+    - 在 GitHub 上，从您 fork 的 `zh` 分支向官方的 `ruyisdk/docs` 仓库的 `zh` 分支发起 Pull Request。
+    - PR 会自动触发 `PR checks` 工作流检查 DCO。
+
+#### 重要注意事项
+
+- **链接处理（重中之重！）**:
+    - **绝对不要使用绝对路径**：不要写 `https://github.com/ruyisdk/docs/blob/zh/...`。
+    - **使用相对路径**：Docusaurus 在构建时会处理相对路径。
+    - **在同一目录下**：链接到同目录下的文件，直接写 `[链接文本](./filename.md)`。
+    - **链接到上级或下级目录**：使用 `../` 和 `文件夹/`。
+        - 例如，从 `docs/package-manager/install.md` 链接到 `docs/package-manager/advanced/config.md`，应写 `[配置](./advanced/config.md)`。
+        - 链接到 `docs/getting-started.md`，应写 `[快速上手](../getting-started.md)`。
+    - **使用文档 ID（推荐）**：Docusaurus 支持为每个文档定义一个唯一的 `id`（在文档的 Markdown 元数据中）。链接时使用 `[链接文本](namespace:doc-id)` 的方式更不容易出错。请参考现有文档的写法。
+
+- **目录结构调整**:
+    - 移动或重命名文件后，**必须更新 `sidebars.js` 文件**。这个文件定义了导航侧边栏的结构，它与文件的实际路径是独立的。如果你移动了文件但没改 `sidebars.js`，链接会 404。
+    - **建议**：调整目录结构时，最好一次只完成一个小的改动，然后通过本地预览确认导航和链接都正确，再继续下一步。
+
+- **Front Matter**:
+    - 每个 Markdown 文件顶部都有元数据（Front Matter），通常包括 `id`, `title`, `sidebar_label`, `sidebar_position` 等。修改文件时注意保留这些信息，它们是生成导航和页面标题的关键。
+
+---
+
+### 文档常见的规范说明
+
+---
+
+### 多架构标签页的实现
+
+用标签页（Tabs）来展示 x86、ARM、RISC-V 的安装指南是一个非常棒的用户体验优化。Docusaurus 官方完美支持这一功能。
+
+#### 实现方案：使用 Docusaurus Tabs 组件
+
+Docusaurus 内置了 `@docusaurus/theme-common` 包，其中包含了 `<Tabs>` 和 `<TabItem>` 组件。您可以直接在 Markdown (.md) 或 MDX (.mdx) 文件中使用它们。
+
+**具体步骤：**
+
+1.  **确认环境**：确保您的 Docusaurus 版本是 v2.0+（从您的配置看肯定是）。
+
+2.  **编写文档**：
+    - 在相应的安装文档中（例如 `install.md`），使用以下语法：
+
+      ````markdown
+      ## 安装指南
+
+      请根据您的系统架构选择对应的安装方式：
+
+      import Tabs from '@theme/Tabs';
+      import TabItem from '@theme/TabItem';
+
+      <Tabs groupId="arch">
+        <TabItem value="x86" label="x86_64" default>
+          ### 对于 x86_64 架构
+
+          这里是 x86 系统的安装命令和说明。
+          ```bash
+          curl -fsSL https://ruyisdk.com/install-x86.sh | sh
+          ```
+        </TabItem>
+
+        <TabItem value="arm" label="ARM64 (aarch64)">
+          ### 对于 ARM64 架构
+
+          这里是 ARM 系统的安装命令和说明。
+          ```bash
+          curl -fsSL https://ruyisdk.com/install-arm.sh | sh
+          ```
+        </TabItem>
+
+        <TabItem value="riscv" label="RISC-V">
+          ### 对于 RISC-V 架构
+
+          这里是 RISC-V 系统的安装命令和说明。
+          ```bash
+          curl -fsSL https://ruyisdk.com/install-riscv.sh | sh
+          ```
+        </TabItem>
+      </Tabs>
+
+      安装完成后，您可以...
+      ````
+
+3.  **关键参数解释**：
+    - `<Tabs groupId="arch">`：`groupId` 非常重要。如果多个标签页组设置了相同的 `groupId`，那么在一个组内切换标签，其他相同 `groupId` 的组也会同步切换。这非常适合在同一个页面里有多处需要根据架构切换内容的地方（例如，安装命令一组，配置说明另一组），能保持状态同步。
+    - `<TabItem value="x86" label="x86_64" default>`：
+        - `value`：是该标签项的唯一标识符。
+        - `label`：是显示在标签页上的文字。
+        - `default`：指定这个标签是默认选中的。
+
+#### 最佳实践建议
+
+1.  **一致性**：在所有涉及架构差异的页面（安装、配置、故障排除等）都使用相同的 `groupId="arch"` 和 `value`（如 `x86`, `arm`, `riscv`）。这样用户在“安装”页面选择了 `ARM64`，然后跳到“配置”页面时，配置的标签页会自动显示 ARM64 的内容，体验极佳。
+
+2.  **MDX 文件**：如果标签页内的内容非常复杂（包含多个组件、自定义样式等），可以考虑将文件后缀从 `.md` 改为 `.mdx`，以获得更强大的 JSX 编写能力。
+
+3.  **默认值设置**：将用户群体最庞大的架构（很可能是 `x86`）设置为 `default`，提供最直接的默认体验。
+
+4.  **清晰的标签**：`label` 要清晰易懂，可以使用 `x86_64`、`ARM64 (aarch64)` 这种既专业又通俗的写法。
+
+通过这种方式，您就可以在一个文档文件中，优雅地组织三种不同架构的安装说明，用户通过点击标签即可切换，无需滚动长长的页面或跳转到不同文件，体验非常好。
