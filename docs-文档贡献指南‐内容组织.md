@@ -5,12 +5,14 @@
 
 - 复制按钮有效的：
 
+```
 <CodeBlock lang="bash" code={`
 $ ruyi version
 `} />
-
+```
 - 复制按钮无效的情况：
-
+```
 <CodeBlock lang="bash" showTitleCopyButton="true" code={`
 eval "$(ruyi --output-completion-script=bash)"
 `} />
+```
