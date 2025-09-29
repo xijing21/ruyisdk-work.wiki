@@ -8,17 +8,17 @@ https://nodejs.org/dist/ 下载 22.4.1 版本
 如果下载的是zip压缩包，在 Windows 上通过 ZIP 包安装 Node.js 后，无需额外安装步骤，只需配置环境变量即可直接使用。以下是详细操作指南：
 
 ### **1. 配置系统环境变量**
-Node.js 可执行文件位于解压目录下（如 `D:\myProgram\node-v22.20.0-win-x64`），需将其添加到系统 PATH 中：
+Node.js 可执行文件位于解压目录下（如 `D:\myProgram\node-v22.4.1-win-x64`），需将其添加到系统 PATH 中：
 #### 步骤：
 1. **打开「此电脑」→ 右键「属性」→ 「高级系统设置」→ 「环境变量」**  
 2. 在 **「系统变量」** 区域找到 `Path`，点击「编辑」。  
-3. 点击「新建」，输入 Node.js 解压路径（例如：`D:\myProgram\node-v22.20.0-win-x64`）。  
+3. 点击「新建」，输入 Node.js 解压路径（例如：`D:\myProgram\node-v22.4.1-win-x64`）。  
 4. 点击「确定」保存所有窗口。
 
 ### **2. 验证安装**
 打开 **命令提示符（CMD）** 或 **PowerShell**，输入以下命令验证：
 ```cmd
-node -v       # 输出 Node.js 版本（如 v22.20.0）
+node -v       # 输出 Node.js 版本（如 v22.4.1）
 npm -v        # 输出 npm 版本（如 10.2.3）
 ```
 
@@ -52,7 +52,7 @@ npm run serve 就可以直接开浏览器看效果
 浏览器预览：http://localhost:3000/
 ```
 
-xj本地：
+## 本地操作记录：
 D:\vscodeSpace\ruyisdk-website\docs
 D:\vscodeSpace\ruyisdk-docs\docs
 
