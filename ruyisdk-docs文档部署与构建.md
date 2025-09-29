@@ -60,8 +60,10 @@ CMD下执行：
 ```
 # 检查mode环境和版本：建议22.4.1
 node --version
+npm cache clean --force  #清理缓存
+npm config set registry https://npmmirror.com/  （更快）
 npm config set registry https://registry.npm.taobao.org
-   
+npm config get registry  
 
 d:
 cd D:\vscodeSpace\ruyisdk-website\
