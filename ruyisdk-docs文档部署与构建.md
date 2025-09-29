@@ -1,7 +1,10 @@
 docs是作为ruyisdk-website 仓库的一个submodule存在的，最终在网页上呈现的效果需要联合 ruyisdk-website 构建的效果一起看。
 
 ## 1. 环境准备：安装nodejs（Windows）
-[nodejs官网](https://nodejs.org/zh-cn/download) 下载最新的LTS稳定版本
+~[nodejs官网](https://nodejs.org/zh-cn/download) 下载最新的LTS稳定版本~
+
+https://nodejs.org/dist/ 下载 22.4.1 版本
+
 如果下载的是zip压缩包，在 Windows 上通过 ZIP 包安装 Node.js 后，无需额外安装步骤，只需配置环境变量即可直接使用。以下是详细操作指南：
 
 ### **1. 配置系统环境变量**
@@ -57,7 +60,8 @@ CMD下执行：
 ```
 # 检查mode环境和版本：建议22.4.1
 node --version
-
+npm config set registry https://registry.npm.taobao.org
+   
 
 d:
 cd D:\vscodeSpace\ruyisdk-website\docs
