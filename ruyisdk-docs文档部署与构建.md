@@ -64,7 +64,7 @@ npm config set registry https://registry.npm.taobao.org
    
 
 d:
-cd D:\vscodeSpace\ruyisdk-website\docs
+cd D:\vscodeSpace\ruyisdk-website\
 
 # D:\vscodeSpace\ruyisdk-website 下操作：
 xcopy /E /I /Y "D:\vscodeSpace\ruyisdk-docs\docs\*" "D:\vscodeSpace\ruyisdk-website\docs"
