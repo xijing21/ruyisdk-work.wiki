@@ -79,6 +79,9 @@ xcopy /E /I /Y "D:\vscodeSpace\ruyisdk-docs\docs\*" "D:\vscodeSpace\ruyisdk-webs
 npm ci  首次建议
 在项目目录中安装所需的依赖包
 npm install  更新建议
+#npm config set registry https://registry.npmmirror.com/
+#npm install dotenv-cli --save-dev --strict-ssl=false
+
 
 启动本地开发服务器来查看网站效果
 npm start
