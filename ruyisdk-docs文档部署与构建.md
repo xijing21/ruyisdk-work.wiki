@@ -88,6 +88,7 @@ npm start
 
 # 构建网站
 npm run build
+# npx update-browserslist-db@latest  （更新时）
 
 # 本地预览构建后的网站
 npm run serve
