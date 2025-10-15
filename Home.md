@@ -1,4 +1,5 @@
 Welcome to the ruyisdk-work wiki!
 
 开源学习：
-- https://www.conventionalcommits.org/en/v1.0.0/
+- https://www.conventionalcommits.org
+- https://git-scm.com/docs/git-interpret-trailers
